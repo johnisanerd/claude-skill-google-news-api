@@ -1,0 +1,22 @@
+{
+  "name": "claude-skill-google-news-api",
+  "owner": {
+    "name": "John Cole",
+    "email": "29712567+johnisanerd@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "Search Google News and get structured articles as JSON with the Apify Google News API.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "apify-google-news-api",
+      "source": "./apify-google-news-api",
+      "skills": "./",
+      "description": "Search Google News and get structured JSON. Query by topic, brand, or market with country and language filters; articles come back with position, title, link, source, snippet, and date.",
+      "keywords": ["apify", "google-news", "news", "news-api", "news-scraper", "json", "media", "mcp", "claude"],
+      "category": "data-extraction",
+      "version": "1.0.0"
+    }
+  ]
+}
