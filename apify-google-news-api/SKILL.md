@@ -119,4 +119,4 @@ See `references/gotchas.md` for cost guardrails and error recovery, and `referen
 
 - Google Forums Search API, discussion threads on a topic: https://apify.com/johnvc/google-forums-search-api?fpr=9n7kx3&fp_sid=skillrepo
 - Google AI Overview API, how AI summarizes a query: https://apify.com/johnvc/Google-AI-Overview-API?fpr=9n7kx3&fp_sid=skillrepo
-- DuckDuckGo SEO Scraper, general web results for the same query: https://apify.com/johnvc/DuckDuckGoSEOScraper?fpr=9n7kx3&fp_sid=skillrepo
+- DuckDuckGo SEO Scraper, general web results for the same query: https://apify.com/johnvc/DuckDuckGo-Scraper-for-serp-rankings?fpr=9n7kx3&fp_sid=skillrepo
