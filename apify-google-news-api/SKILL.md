@@ -49,21 +49,17 @@ Search news for a topic, one page:
 
 ```bash
 apify actors call "johnvc/GoogleNewsAPI" -i '{"q":"electric vehicles","max_pages":1}' \
-  --json \
-  --user-agent apify-awesome-skills/apify-google-news-api \
-  2>/dev/null
+  --output-dataset --silent
 ```
 
 Localized search with duplicates filtered, up to three pages:
 
 ```bash
 apify actors call "johnvc/GoogleNewsAPI" -i '{"q":"semiconductor exports","gl":"uk","hl":"en","google_domain":"google.co.uk","filter":"1","max_pages":3}' \
-  --json \
-  --user-agent apify-awesome-skills/apify-google-news-api \
-  2>/dev/null
+  --output-dataset --silent
 ```
 
-Every call carries the three flags this repo expects: `--json`, `--user-agent apify-awesome-skills/apify-google-news-api`, and `2>/dev/null`.
+Both calls use `--output-dataset`, which prints the dataset items (the articles), and `--silent`, which hides the run log. Do not add `--json` to these calls: it prints run details instead of the articles, and the CLI rejects it together with `--output-dataset`. Leave stderr visible so errors are not hidden.
 
 ## Run it from Claude or another AI agent (MCP)
 

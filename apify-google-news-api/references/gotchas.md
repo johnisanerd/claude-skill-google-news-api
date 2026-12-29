@@ -4,7 +4,7 @@ Cost guardrails, error recovery, and input quirks. The agent reads this on deman
 
 ## Cost guardrails
 
-Pricing model: pay per event. At the time of writing: a $0.02 one-time setup fee per run, plus about $0.01 per page of results processed on the free tier (volume discounts bring the page fee to about $0.0097), plus negligible per-result and per-start fees. Confirm the live price on the Store card or with `apify actors info "johnvc/GoogleNewsAPI" --json --user-agent apify-awesome-skills/apify-google-news-api 2>/dev/null` (look at `pricingInfo`).
+Pricing model: pay per event. At the time of writing: a $0.02 one-time setup fee per run, plus about $0.01 per page of results processed on the free tier (volume discounts bring the page fee to about $0.0097), plus negligible per-result and per-start fees. Confirm the live price on the Store card or with `apify actors info "johnvc/GoogleNewsAPI" --json` (look at `pricingInfo`).
 
 Estimate before running: cost is about $0.02 + (`max_pages` times the per-page price). One page is roughly 10 articles.
 

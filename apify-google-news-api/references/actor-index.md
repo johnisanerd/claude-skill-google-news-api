@@ -17,8 +17,8 @@ The primary Actor for this skill, plus the news and search Actors worth chaining
 
 ## How to extend
 
-1. Search candidates: `apify actors search "google news" --json --limit 20 2>/dev/null`
-2. Fetch the input schema: `apify actors info "johnvc/GoogleNewsAPI" --input --json 2>/dev/null`
+1. Search candidates: `apify actors search "google news" --json --limit 20`
+2. Fetch the input schema: `apify actors info "johnvc/GoogleNewsAPI" --input --json`
 3. Add a row above with the user intent that should trigger it.
 
 Note: `Tier` here is `community` because these are third-party Actors published by John Cole on the Apify Store, not Apify-maintained Actors.
