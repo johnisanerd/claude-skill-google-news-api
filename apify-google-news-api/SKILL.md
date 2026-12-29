@@ -71,8 +71,8 @@ Then ask, for example: "Search Google News for lithium battery recalls and give 
 
 ## Workflow
 
-1. Build the query. `q` is the only required field: a topic, brand, company, or phrase. Quote exact phrases inside the query when precision matters.
-2. Bound the volume. Set `max_pages` explicitly (default 1, about 10 articles per page). Never pass `max_pages: 0` without a deliberate decision: 0 fetches every available page.
+1. Build the query. Set `q` for one search, or `queries` for several in one run; at least one of the two is needed. Each query is a topic, brand, company, or phrase. Quote exact phrases inside the query when precision matters.
+2. Bound the volume. Set `max_pages` explicitly (default 1, about 10 articles per page). It applies to each query, so three queries at two pages is up to six pages. Never pass `max_pages: 0` without a deliberate decision: 0 fetches every available page, up to 30 per query.
 3. Localize when needed. Combine `location` (city or region string), `gl` (country code), `hl` (base language code), and `google_domain` for non-US markets.
 4. Cut noise. `filter: "1"` drops duplicate coverage; `nfpr: "1"` blocks auto-corrected queries; `safe: "active"` filters explicit content.
 5. Estimate cost, then confirm with the user if the run is large. See `references/gotchas.md`.
@@ -80,7 +80,8 @@ Then ask, for example: "Search Google News for lithium battery recalls and give 
 
 ## Inputs
 
-- `q` (string, required): search query
+- `q` (string): search query. Required unless `queries` is set.
+- `queries` (array of strings): several searches in one run, such as `["Nvidia", "OpenAI"]`. All of them use the same settings, and repeats are skipped. Can be combined with `q`.
 - `location` (string): geographic focus, such as "Austin, TX, Texas, United States"
 - `google_domain` (string, default `google.com`)
 - `gl` (enum): country code, ISO 3166-1 alpha-2 lowercase
@@ -89,17 +90,17 @@ Then ask, for example: "Search Google News for lithium battery recalls and give 
 - `safe` (enum: `active` or `off`, default `off`)
 - `nfpr` (enum string: `"0"` or `"1"`): exclude auto-corrected results
 - `filter` (enum string: `"0"` or `"1"`): filter duplicate coverage
-- `max_pages` (integer, default 1; 0 = all available pages)
+- `max_pages` (integer, default 1; 0 = all available pages, up to 30): pages per query
 
 ## Cost
 
-Billing is a small per-run setup fee plus a per-page fee, about 10 articles per page. A one-page run costs a few cents; a ten-page run stays near a dime. Estimate first and confirm large runs; live prices and thresholds are in `references/gotchas.md`.
+Billing is a small per-run setup fee plus a per-page fee, about 10 articles per page. A one-page run costs about a cent; a ten-page run costs about eight cents. The setup fee is charged once per run, however many queries you send. Estimate first and confirm large runs; live prices and thresholds are in `references/gotchas.md`.
 
 ## Honest limits
 
 - No article body: you get `title`, `snippet`, `link`, `source`, and `date`. Fetch full text downstream from `link` if the task needs it.
 - `date` is a relative string such as "1 day ago", so freshness filtering happens on your side after the run.
-- One query per run; there is no batch query input.
+- Every query in a run shares the same country, language, and filter settings. Use separate runs when those need to differ.
 - Inventory varies by topic and region; a page can return fewer than 10 articles.
 
 ## Troubleshooting

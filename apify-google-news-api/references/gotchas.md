@@ -4,14 +4,14 @@ Cost guardrails, error recovery, and input quirks. The agent reads this on deman
 
 ## Cost guardrails
 
-Pricing model: pay per event. At the time of writing: a $0.02 one-time setup fee per run, plus about $0.01 per page of results processed on the free tier (volume discounts bring the page fee to about $0.0097), plus negligible per-result and per-start fees. Confirm the live price on the Store card or with `apify actors info "johnvc/GoogleNewsAPI" --json` (look at `pricingInfo`).
+Pricing model: pay per event. At the time of writing: a $0.002 one-time setup fee per run, plus $0.008 per page of results processed on the free tier (volume discounts bring the page fee to about $0.0078), plus negligible per-result and per-start fees. Confirm the live price on the Store card or with `apify actors info "johnvc/GoogleNewsAPI" --json` (look at `pricingInfo`).
 
-Estimate before running: cost is about $0.02 + (`max_pages` times the per-page price). One page is roughly 10 articles.
+Estimate before running: cost is about $0.002 + (number of queries times `max_pages` times the per-page price). One page is roughly 10 articles.
 
-- 1 page (about 10 articles): about $0.03.
-- 5 pages (about 50 articles): about $0.07.
-- 10 pages (about 100 articles): about $0.12.
-- 100 pages (about 1,000 articles): about $1.02.
+- 1 page (about 10 articles): about $0.01.
+- 5 pages (about 50 articles): about $0.04.
+- 10 pages (about 100 articles): about $0.08.
+- 10 queries at 10 pages each (about 1,000 articles): about $0.80.
 
 Suggested confirmation thresholds:
 
@@ -19,9 +19,9 @@ Suggested confirmation thresholds:
 - Rough estimate over $20: get explicit confirmation before running.
 - Always present cost as "around $X", not a guarantee.
 
-`max_pages` is the hard cost cap. `max_pages: 0` means "fetch all available pages" and removes the cap entirely; never send 0 unless the user explicitly wants everything and has confirmed the open-ended cost.
+`max_pages` caps the cost per query. `max_pages: 0` means "fetch all available pages", up to 30 per query (about $0.24 each); never send 0 unless the user explicitly wants everything and has confirmed the cost.
 
-The setup fee is charged per run, so one 5-page run is cheaper than five 1-page runs for the same volume. Batch pages into one run when the task allows.
+The setup fee is charged per run, so one 5-page run is cheaper than five 1-page runs for the same volume. Several searches can share a run too: put them in `queries` and the setup fee is charged once. Batch pages and queries into one run when the task allows.
 
 ## Common errors
 
@@ -36,8 +36,8 @@ The setup fee is charged per run, so one 5-page run is cheaper than five 1-page 
 
 ## Actor-specific notes
 
-- `q` is the only required input; one query per run, no batch input.
-- Output is one dataset item per page, not per article. Flatten `news_results` across items for a per-article table.
+- Send `q`, `queries`, or both. Each query is searched separately with the same settings, and its text is in `search_parameters.q` on every dataset item.
+- Output is one dataset item per page of each query, not per article. Flatten `news_results` across items for a per-article table.
 - Article fields seen in live runs: `position`, `title`, `link`, `source`, `snippet`, `date`. No article body, no author, no image URL.
 - `date` is a relative string ("2 hours ago", "1 day ago"); convert to timestamps client-side using `search_timestamp` as the reference point.
 - Dedupe on `link`; `position` restarts on every page.
